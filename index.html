@@ -5,25 +5,39 @@
 <meta name="theme-color" content="#380605">
 <title>Von Hauden — Equus</title>
 <meta name="description" content="Equus, eine interaktive Formstudie von Von Hauden. Vom mechanischen Pferd zur lebenden Flamme.">
-<link rel="icon" href="assets/equus-9784c905ba44/v1/brand/hh-monogram.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/equus-9784c905ba44/equus/site.css">
-<script defer src="assets/equus-9784c905ba44/equus/media/film-index.js"></script><script defer src="assets/equus-9784c905ba44/equus/media/film-index-small.js"></script><script defer src="assets/runtime/film-4682991b2399.js"></script><script defer src="assets/equus-9784c905ba44/equus/rig.js"></script><script defer src="assets/equus-9784c905ba44/equus/eny-scroll-core.js"></script><script defer src="assets/equus-9784c905ba44/equus/eny-input.js"></script><script defer src="assets/input/wheel-d2545e81f7d7.js"></script>
+<script>
+// Set up the first paint before the horse poster is visible. With no JS the
+// original steel still and the whole page remain available.
+(()=>{try{const nav=performance.getEntriesByType('navigation')[0]?.type;
+if(document.hidden||nav==='back_forward'||(location.hash&&location.hash!=='#equus')||
+matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData)return;
+if(nav==='reload'){try{if(sessionStorage.getItem('equus:offtop:'+location.pathname)==='1')return}catch{}}
+const root=document.documentElement;root.dataset.entry='pending';
+const ac=new AbortController(),off=()=>{delete root.dataset.entry;clearTimeout(timer);ac.abort()};
+const timer=setTimeout(off,4500);window.EquusEntryDetach=()=>{clearTimeout(timer);ac.abort()};
+for(const e of ['wheel','touchstart','pointerdown','keydown'])window.addEventListener(e,off,{once:true,capture:true,passive:true,signal:ac.signal});
+}catch{delete document.documentElement.dataset.entry}})();
+</script>
+<link rel="icon" href="assets/equus-1dff9c4b8f31/v1/brand/hh-monogram.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/equus-1dff9c4b8f31/equus/site.css">
+<script defer src="assets/equus-1dff9c4b8f31/equus/media/film-index.js"></script><script defer src="assets/equus-1dff9c4b8f31/equus/media/film-index-small.js"></script><script defer src="assets/equus-1dff9c4b8f31/equus/film.js"></script><script defer src="assets/equus-1dff9c4b8f31/equus/rig.js"></script><script defer src="assets/equus-1dff9c4b8f31/equus/eny-scroll-core.js"></script><script defer src="assets/equus-1dff9c4b8f31/equus/eny-input.js"></script><script defer src="assets/equus-1dff9c4b8f31/equus/arrival.js"></script><script defer src="assets/equus-1dff9c4b8f31/equus/site.js"></script>
 <meta name="robots" content="noindex,nofollow">
-<script>window.equusAssets={"equus/media/rig/tall-bed.webp":"assets/equus-9784c905ba44/equus/media/rig/tall-bed.webp","equus/media/rig/tall-fire.webp":"assets/equus-9784c905ba44/equus/media/rig/tall-fire.webp","equus/media/rig/tall-steel.webp":"assets/equus-9784c905ba44/equus/media/rig/tall-steel.webp","equus/media/rig/wide-bed.webp":"assets/equus-9784c905ba44/equus/media/rig/wide-bed.webp","equus/media/rig/wide-fire.webp":"assets/equus-9784c905ba44/equus/media/rig/wide-fire.webp","equus/media/rig/wide-steel.webp":"assets/equus-9784c905ba44/equus/media/rig/wide-steel.webp"};</script>
+<script>window.equusAssets={"equus/media/rig/tall-bed.webp":"assets/equus-1dff9c4b8f31/equus/media/rig/tall-bed.webp","equus/media/rig/tall-fire.webp":"assets/equus-1dff9c4b8f31/equus/media/rig/tall-fire.webp","equus/media/rig/tall-steel.webp":"assets/equus-1dff9c4b8f31/equus/media/rig/tall-steel.webp","equus/media/rig/wide-bed.webp":"assets/equus-1dff9c4b8f31/equus/media/rig/wide-bed.webp","equus/media/rig/wide-fire.webp":"assets/equus-1dff9c4b8f31/equus/media/rig/wide-fire.webp","equus/media/rig/wide-steel.webp":"assets/equus-1dff9c4b8f31/equus/media/rig/wide-steel.webp"};</script>
 </head>
 <body>
 <a class="skip" href="#studio">Animation überspringen</a>
 <main>
 <section class="track" id="equus" aria-labelledby="study-name">
 <div class="stage">
-<div class="landscape" role="img" aria-label="Ein schwarzes mechanisches Pferd über einer vulkanischen Landschaft. Beim Scrollen beugt es den Hals, setzt die Hufe und wird zu Feuer. Ohne Scrollen brennen nur die Flammen weiter.">
-<picture class="plate base"><source media="(max-aspect-ratio: 1/1)" srcset="assets/equus-9784c905ba44/equus/media/steel-m.webp"><img id="steel" fetchpriority="high" src="assets/equus-9784c905ba44/equus/media/steel.webp" alt=""></picture>
-<picture class="plate hot"><source media="(max-aspect-ratio: 1/1)" srcset="assets/equus-9784c905ba44/equus/media/fire-m.webp"><img id="fire" src="assets/equus-9784c905ba44/equus/media/fire.webp" alt=""></picture>
-<picture class="matte" aria-hidden="true"><source media="(max-aspect-ratio:1/1)" srcset="assets/equus-9784c905ba44/equus/media/portrait-matte.webp"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA="></picture>
-<video hidden id="film-source" data-src="assets/equus-9784c905ba44/equus/media/equus-stride.mp4" data-lite-src="assets/equus-9784c905ba44/equus/media/equus-stride-small.mp4" playsinline muted preload="none" aria-hidden="true"></video><canvas id="scene" aria-hidden="true"></canvas><canvas id="rig" aria-hidden="true"></canvas>
+<div class="landscape" role="img" aria-label="Ein schwarzes mechanisches Pferd galoppiert von rechts in eine vulkanische Landschaft und hält an. Beim Scrollen beugt es den Hals, setzt die Hufe und wird zu Feuer. Ohne Scrollen brennen dann nur die Flammen weiter.">
+<picture class="plate base"><source media="(max-aspect-ratio: 1/1)" srcset="assets/equus-1dff9c4b8f31/equus/media/steel-m.webp"><img id="steel" fetchpriority="high" src="assets/equus-1dff9c4b8f31/equus/media/steel.webp" alt=""></picture>
+<picture class="plate hot"><source media="(max-aspect-ratio: 1/1)" srcset="assets/equus-1dff9c4b8f31/equus/media/fire-m.webp"><img id="fire" src="assets/equus-1dff9c4b8f31/equus/media/fire.webp" alt=""></picture>
+<picture class="matte" aria-hidden="true"><source media="(max-aspect-ratio:1/1)" srcset="assets/equus-1dff9c4b8f31/equus/media/portrait-matte.webp"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA="></picture>
+<video hidden id="film-source" data-src="assets/equus-1dff9c4b8f31/equus/media/equus-stride.mp4" data-lite-src="assets/equus-1dff9c4b8f31/equus/media/equus-stride-small.mp4" playsinline muted preload="none" aria-hidden="true"></video><canvas id="scene" aria-hidden="true"></canvas><canvas id="rig" aria-hidden="true"></canvas>
+<div class="arrival-layer" aria-hidden="true"><div class="arrival-window"><video id="arrival-film" data-src="assets/equus-1dff9c4b8f31/equus/media/arrival.mp4" data-poster="assets/equus-1dff9c4b8f31/equus/media/arrival-first.webp" muted playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1"></video></div></div>
 </div>
 <div class="veil"></div>
-<header class="mast"><a class="signature" href="#equus" aria-label="Von Hauden – zum Anfang"><img alt="Von Hauden" src="assets/equus-9784c905ba44/v1/brand/signature-black.svg"></a><div class="mast-mid"><i></i> Digitales Designstudio</div><a class="studio-link" href="#studio">Studio <span aria-hidden="true">↗</span></a></header>
+<header class="mast"><a class="signature" href="#equus" aria-label="Von Hauden – zum Anfang"><img alt="Von Hauden" src="assets/equus-1dff9c4b8f31/v1/brand/signature-black.svg"></a><div class="mast-mid"><i></i> Digitales Designstudio</div><a class="studio-link" href="#studio">Studio <span aria-hidden="true">↗</span></a></header>
 <div class="folio"><span class="cross" aria-hidden="true">+</span><span>Formstudie</span><b></b><span>Nº 001</span></div>
 <div class="titles">
 <p class="eyebrow" id="study-name">Equus <span>/</span> Materie in Bewegung</p>
@@ -31,7 +45,7 @@
 </div>
 <div class="side-index" aria-hidden="true">VH — EQ <span></span> FIG. 01–02</div>
 <footer class="deck">
-<div class="gesture"><span class="arrow" aria-hidden="true">↓</span><span class="wheel-hint">Scrollen zum Wandel</span><span class="touch-hint">Wischen zum Wandel</span></div>
+<div class="gesture"><span class="arrow" aria-hidden="true">↓</span><span class="wheel-hint">Scrollen zum Wandel</span><span class="touch-hint">Wischen zum Wandel</span><button class="arrival-skip" type="button">Einritt überspringen <span aria-hidden="true">→</span></button></div>
 <div class="transport">
 <button class="jump" id="to-steel" aria-label="Zur Stahlform">01</button>
 <label class="rail"><span class="rail-track"><i></i></span><input id="phase" type="range" min="0" max="100" step="1" value="0" aria-label="Verwandlung von Stahl zu Feuer" aria-valuetext="0 Prozent, Stahl"></label>
