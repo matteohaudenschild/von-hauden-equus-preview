@@ -1,0 +1,148 @@
+/* The same native shot owns both autoplay and a mid-stride wheel takeover.
+   Never replace a running gallop with a stationary steel poster. */
+(() => {
+ 'use strict';
+ const root=document.documentElement,stage=document.querySelector('.stage'),v=document.querySelector('#arrival-film');
+ if(!v||!stage)return;
+ const skip=stage.querySelector('.arrival-skip'),rm=matchMedia('(prefers-reduced-motion: reduce)');
+ const storePosition=()=>{try{sessionStorage.setItem('equus:offtop:'+location.pathname,scrollY>2?'1':'0')}catch{}};
+ window.addEventListener('pagehide',storePosition);
+ const eligible=()=>{
+  const nav=performance.getEntriesByType('navigation')[0]?.type;
+  return !!root.dataset.entry&&scrollY<=2&&!document.hidden&&!rm.matches&&!navigator.connection?.saveData&&
+   (!location.hash||location.hash==='#equus')&&nav!=='back_forward';
+ };
+ const allowed=eligible();window.EquusEntryDetach?.();delete window.EquusEntryDetach;
+ let running=allowed,alarm=0,layoutObserver=null,lastTime=-1,starting=false;
+ const fps=24,last=108,cv=stage.querySelector('#arrival-samples');
+ let controlled=false,presented=false,closing=false,raf=0,seamSince=0,reader=null,ctx=null,shown=-1,pending=-1,notify=null,videoFrame=-1,vcb=0,seekId=-1,
+  lite=null,primeLimit=0,handed=false,soft=false;
+ const ac=new AbortController(),on=(o,e,fn,extra={})=>o.addEventListener(e,fn,{signal:ac.signal,...extra});
+ function releaseBandwidth(){
+  if(!window.EquusEntryFirst)return;
+  window.EquusEntryFirst=false;document.dispatchEvent(new Event('equus:prepare-scroll'));
+ }
+ function lookAhead(){
+  const b=v.buffered;
+  if(b.length&&Number.isFinite(v.duration)&&b.end(b.length-1)>=v.duration-.06)releaseBandwidth();
+ }
+ function finish(state){
+  if(!running)return;running=false;clearTimeout(alarm);cancelAnimationFrame(raf);ac.abort();layoutObserver?.disconnect();
+  delete window.EquusRide;reader?.destroy();reader=null;
+  clearTimeout(primeLimit);
+  if(!handed){lite?.destroy();lite=null;delete window.EquusTripSource}
+  if(vcb)v.cancelVideoFrameCallback?.(vcb);
+  const focused=document.activeElement===skip;
+  stage.dataset.arrival=state;delete root.dataset.entry;
+  v.pause();v.removeAttribute('src');v.load();
+  releaseBandwidth();if(state==='skipped')document.dispatchEvent(new Event('equus:cancel-trip'));
+  if(focused)document.querySelector('#phase')?.focus({preventScroll:true});
+ }
+ if(!allowed){stage.dataset.arrival='skipped';delete root.dataset.entry;return}
+ window.EquusEntryFirst=true;
+ const interrupt=()=>finish('skipped');
+ function watchdog(ms){clearTimeout(alarm);alarm=setTimeout(interrupt,ms)}
+ // Keep a presentation timestamp, not an estimate from a stretched playback clock.
+ function observe(_,meta){
+  videoFrame=Math.min(last,Math.max(0,Math.round(meta.mediaTime*fps)));
+  if(!controlled&&running){stage.dataset.entryFrame=videoFrame;vcb=v.requestVideoFrameCallback(observe)}
+ }
+ if(v.requestVideoFrameCallback)vcb=v.requestVideoFrameCallback(observe);
+ function endShot(){
+  if(!running||closing||controlled)return;
+  closing=true;clearTimeout(alarm);releaseBandwidth();seamSince=performance.now();
+  function reveal(now){
+   if(!running||controlled)return;
+   if(!(stage.classList.contains('rendered')&&stage.dataset.frame==='0')&&now-seamSince<750){raf=requestAnimationFrame(reveal);return}
+   finish('done');
+  }
+  raf=requestAnimationFrame(reveal);
+ }
+ function paint(img,n,transient=false){
+  ctx.drawImage(img,0,0,cv.width,cv.height);shown=n;pending=-1;
+  soft=transient;
+  if(n===last&&lite)window.EquusTripSource=lite;
+  stage.dataset.entryFrame=n;stage.dataset.entrySurface='samples';return shown;
+ }
+ function near(t){const b=v.seekable;for(let i=0;i<b.length;i++)if(b.start(i)<=t&&b.end(i)>=t)return true;return false}
+ // Original MP4 provides an immediately usable seek backup on range origins;
+ // its in-flight seeks are never exposed directly underneath the visible copy.
+ on(v,'seeked',()=>{notify?.()});
+ window.EquusRide={
+  take(wake){
+   if(!running||!presented||!Number.isFinite(v.duration)||!cv){interrupt();return null}
+   if(controlled)return shown;
+   clearTimeout(alarm);controlled=true;notify=wake;
+   if(vcb){v.cancelVideoFrameCallback?.(vcb);vcb=0}
+   v.pause();shown=videoFrame>=0?videoFrame:Math.min(last,Math.floor(v.currentTime*fps));
+   try{
+    ctx=cv.getContext('2d',{alpha:false});if(!ctx)throw Error('No canvas');
+    cv.width=v.videoWidth||1920;cv.height=v.videoHeight||1080;
+    // Copy the visible native frame before seeking. No placeholder or scene cut.
+    paint(v,shown);
+   }catch{interrupt();return null}
+   stage.dataset.arrival='controlled';root.dataset.entry='controlled';
+   try{reader=window.EquusEntrySamples(v.dataset.scrubSrc,wake,()=>{reader=null;wake()})}catch{}
+   releaseBandwidth();return shown;
+  },
+  sample(n,force=false){
+   n=Math.min(last,Math.max(0,Math.round(n)));if(n===shown){pending=-1;return shown}
+   // Finish an actual decode rather than chasing a different missing sample at
+   // every refresh. A direction change or expired input discards a stale request.
+   if(pending<0||force||Math.sign(pending-shown)!==Math.sign(n-shown)||Math.abs(pending-shown)>Math.abs(n-shown))pending=n;
+   const master=reader?.get(pending),hit=master||lite?.get(pending);
+   if(hit){seekId=-1;return paint(hit.img,hit.id,!master)}
+   const t=(pending+.12)/fps;
+   if(!v.seeking&&v.readyState>=2&&seekId===pending&&Math.abs(v.currentTime-t)<.015)return paint(v,pending);
+   if(!v.seeking&&near(t)&&seekId!==pending){seekId=pending;v.currentTime=t}
+   return shown;
+  },
+  refine(){if(soft&&reader){const hd=reader.get(shown);if(hd)paint(hd.img,shown)}},
+  close(){handed=!!lite;if(lite)window.EquusTripSource=lite;finish('done')},
+  skip:interrupt
+ };
+ function layout(){
+  const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
+  const [sx,sy,ox,oy]=window.EquusFraming(w,h,{w:1920,h:1080});
+  const set=(k,v)=>stage.style.setProperty(k,v);
+  for(const [k,n] of Object.entries({aw:w/sx,ah:h/sy,ax:-ox*w/sx,ay:-oy*h/sy}))
+   set('--ride-'+k,n.toFixed(3)+'px');
+  for(const [k,q] of Object.entries({sky0:-.09,sky1:.035,rock0:.895,rock1:1.005}))
+   set('--ride-'+k,((q-oy)/sy*100).toFixed(3)+'%');
+ }
+ stage.dataset.arrival='loading';stage.dataset.entrySurface='native';layout();
+ on(window,'resize',layout,{passive:true});
+ if(window.ResizeObserver){layoutObserver=new ResizeObserver(layout);layoutObserver.observe(stage)}
+ // The stage routes normalized, cancelable vertical wheel packets here.
+ // Horizontal gestures, browser zoom and modifiers are left native.
+ for(const e of ['touchstart','pointerdown'])on(window,e,ev=>{if(ev.target!==skip&&!skip.contains(ev.target))interrupt()},{capture:true,passive:true});
+ on(window,'keydown',e=>{if(['Escape',' ','PageDown','PageUp','ArrowDown','ArrowUp','Home','End'].includes(e.key))interrupt()},{capture:true});
+ on(window,'input',interrupt,{capture:true});on(window,'scroll',()=>{if(scrollY>2)interrupt()},{passive:true});
+ on(document,'click',e=>{if(e.target.closest('a,button'))interrupt()},{capture:true});
+ on(window,'hashchange',interrupt);on(window,'pagehide',interrupt);on(window,'pageshow',e=>{if(e.persisted||scrollY>2)interrupt()});
+ on(document,'visibilitychange',()=>{if(document.hidden)interrupt()});on(rm,'change',e=>{if(e.matches)interrupt()});
+ on(v,'ended',endShot);on(v,'error',interrupt);
+ for(const e of ['progress','loadeddata','canplay','timeupdate'])on(v,e,lookAhead);
+ on(v,'playing',()=>{
+  presented=true;if(controlled||closing)return;
+  stage.dataset.arrival='playing';root.dataset.entry='playing';watchdog(2100);
+ });
+ // A stalled decoder must never leave an empty vista over usable controls.
+ // Reset only on actual progress (not repeated buffering notifications).
+ on(v,'timeupdate',()=>{if(v.currentTime>lastTime&&stage.dataset.arrival==='playing'){lastTime=v.currentTime;watchdog(2100)}});
+ function begin(){
+  if(starting||!running)return;starting=true;if(!eligible()){interrupt();return}
+  try{v.controls=false;v.muted=true;v.defaultMuted=true;v.playsInline=true;v.loop=false;v.preload='auto';
+   v.poster=v.dataset.poster;v.src=v.dataset.src;
+   watchdog(3800);const attempt=v.play();if(attempt)attempt.catch(interrupt);
+  }catch{interrupt()}
+ }
+ // On a cold visit, cache one small *complete* 1080p motion track before
+ // competing bulk requests. Unlike a byte-range round trip per pose, this
+ // lets an early wheel address both clips locally, even on a non-Range origin.
+ // A missing acceleration track must never prevent the original opening.
+ try{if(v.dataset.tripSrc&&window.EquusTripLite){
+  lite=window.EquusTripLite(v.dataset.tripSrc,()=>{notify?.();window.EquusTripWake?.()});
+  primeLimit=setTimeout(begin,1550);lite.ready.then(()=>{clearTimeout(primeLimit);begin()});
+ }else begin()}catch{begin()}
+})();
