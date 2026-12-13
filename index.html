@@ -1,60 +1,59 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#380605">
-<title>Von Hauden — Equus</title>
-<meta name="description" content="Equus, eine interaktive Formstudie von Von Hauden. Vom mechanischen Pferd zur lebenden Flamme.">
-<script>
-// Set up the first paint before the horse poster is visible. With no JS the
-// original steel still and the whole page remain available.
-(()=>{try{const nav=performance.getEntriesByType('navigation')[0]?.type;
-if(document.hidden||nav==='back_forward'||(location.hash&&location.hash!=='#equus')||
-matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData)return;
-if(nav==='reload'){try{if(sessionStorage.getItem('equus:offtop:'+location.pathname)==='1')return}catch{}}
-const root=document.documentElement;root.dataset.entry='pending';
-const ac=new AbortController(),off=()=>{delete root.dataset.entry;clearTimeout(timer);ac.abort()};
-const timer=setTimeout(off,4500);window.EquusEntryDetach=()=>{clearTimeout(timer);ac.abort()};
-for(const e of ['wheel','touchstart','pointerdown','keydown'])window.addEventListener(e,off,{once:true,capture:true,passive:true,signal:ac.signal});
-}catch{delete document.documentElement.dataset.entry}})();
-</script>
-<link rel="icon" href="assets/equus-2d36eb4c787b/v1/brand/hh-monogram.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/equus-2d36eb4c787b/equus/site.css">
-<script defer src="assets/equus-2d36eb4c787b/equus/media/film-index.js"></script><script defer src="assets/equus-2d36eb4c787b/equus/media/film-index-small.js"></script><script defer src="assets/equus-2d36eb4c787b/equus/film.js"></script><script defer src="assets/equus-2d36eb4c787b/equus/rig.js"></script><script defer src="assets/equus-2d36eb4c787b/equus/eny-scroll-core.js"></script><script defer src="assets/equus-2d36eb4c787b/equus/eny-input.js"></script><script defer src="assets/equus-2d36eb4c787b/equus/media/entry-index.js"></script><script defer src="assets/equus-2d36eb4c787b/equus/trip-lite.js"></script><script defer src="assets/equus-2d36eb4c787b/equus/entry-samples.js"></script><script defer src="assets/equus-2d36eb4c787b/equus/trip.js"></script><script defer src="assets/equus-2d36eb4c787b/equus/game-idle.js"></script><script defer src="assets/equus-2d36eb4c787b/equus/arrival.js"></script><script defer src="assets/equus-2d36eb4c787b/equus/site.js"></script>
-<meta name="robots" content="noindex,nofollow">
-<script>window.equusAssets={"equus/media/rig/tall-bed.webp":"assets/equus-2d36eb4c787b/equus/media/rig/tall-bed.webp","equus/media/rig/tall-fire.webp":"assets/equus-2d36eb4c787b/equus/media/rig/tall-fire.webp","equus/media/rig/tall-steel.webp":"assets/equus-2d36eb4c787b/equus/media/rig/tall-steel.webp","equus/media/rig/wide-bed.webp":"assets/equus-2d36eb4c787b/equus/media/rig/wide-bed.webp","equus/media/rig/wide-fire.webp":"assets/equus-2d36eb4c787b/equus/media/rig/wide-fire.webp","equus/media/rig/wide-steel.webp":"assets/equus-2d36eb4c787b/equus/media/rig/wide-steel.webp"};</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#791703">
+  <meta name="description" content="Von Hauden ist ein unabhängiges Studio für Markenidentitäten, Webdesign und Motion Design.">
+  <title>Von Hauden — Digital Design Studio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/ember-c3d7404e6323/vh.svg">
+  <link rel="preload" as="font" href="assets/ember-c3d7404e6323/InstrumentSerif-Regular.ttf" type="font/ttf" crossorigin>
+  <link rel="preload" as="font" href="assets/ember-c3d7404e6323/InstrumentSerif-Italic.ttf" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/ember-c3d7404e6323/hero.css">
+  <script defer src="assets/ember-c3d7404e6323/timeline.js"></script>
+  <script defer src="assets/ember-c3d7404e6323/hero.js"></script>
+  <meta name="robots" content="noindex,nofollow">
 </head>
 <body>
-<a class="skip" href="#studio">Animation überspringen</a>
-<main>
-<section class="track" id="equus" aria-labelledby="study-name">
-<div class="stage">
-<div class="landscape" role="img" aria-label="Ein schwarzes mechanisches Pferd schreitet langsam von rechts ins Bild und kommt zum Stehen. Seine Feuermähne weht und es atmet ruhig. Beim Scrollen verwandelt sich der Körper langsam von Stahl in Feuer; beim Hochscrollen läuft die Bewegung rückwärts.">
-<img id="mane-emission" hidden alt="" src="assets/equus-2d36eb4c787b/equus/media/mane-emission.webp" decoding="async">
-<picture class="plate base"><source media="(max-aspect-ratio: 1/1)" srcset="assets/equus-2d36eb4c787b/equus/media/steel-m.webp"><img id="steel" fetchpriority="high" src="assets/equus-2d36eb4c787b/equus/media/steel.webp" alt=""></picture>
-<picture class="plate hot"><source media="(max-aspect-ratio: 1/1)" srcset="assets/equus-2d36eb4c787b/equus/media/fire-m.webp"><img id="fire" src="assets/equus-2d36eb4c787b/equus/media/fire.webp" alt=""></picture>
-<picture class="matte" aria-hidden="true"><source media="(max-aspect-ratio:1/1)" srcset="assets/equus-2d36eb4c787b/equus/media/portrait-matte.webp"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA="></picture>
-<video hidden id="film-source" data-src="assets/equus-2d36eb4c787b/equus/media/equus-stride.mp4" data-lite-src="assets/equus-2d36eb4c787b/equus/media/equus-stride-small.mp4" playsinline muted preload="none" aria-hidden="true"></video><canvas id="scene" aria-hidden="true"></canvas><canvas id="rig" aria-hidden="true"></canvas>
-<div class="arrival-layer" aria-hidden="true"><div class="arrival-window"><video id="arrival-film" data-trip-src="assets/equus-2d36eb4c787b/equus/media/trip-lite.mp4" data-scrub-src="assets/equus-2d36eb4c787b/equus/media/equus-arrival-scrub.mp4" data-src="assets/equus-2d36eb4c787b/equus/media/arrival-idle.mp4" data-idle-start-frame="155" data-poster="assets/equus-2d36eb4c787b/equus/media/arrival-first.webp" muted playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1"></video><canvas id="arrival-samples"></canvas><video id="idle-film" data-src="assets/equus-2d36eb4c787b/equus/media/horse-idle.mp4" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" tabindex="-1"></video></div></div>
-</div>
-<div class="veil"></div>
-<header class="mast"><a class="signature" href="#equus" aria-label="Von Hauden – zum Anfang"><img alt="Von Hauden" src="assets/equus-2d36eb4c787b/v1/brand/signature-black.svg"></a><div class="mast-mid"><i></i> Digitales Designstudio</div><a class="studio-link" href="#studio">Studio <span aria-hidden="true">↗</span></a></header>
-<div class="folio"><span class="cross" aria-hidden="true">+</span><span>Formstudie</span><b></b><span>Nº 001</span></div>
-<div class="titles">
-<p class="eyebrow" id="study-name">Equus <span>/</span> Materie in Bewegung</p>
-<h1 aria-label="Von Hauden: Aus Stahl wird Feuer."><span class="title-copy first" aria-hidden="true">Aus<br><em>Stahl.</em></span><span class="title-copy mid" aria-hidden="true">In<br><em>Glut.</em></span><span class="title-copy last" aria-hidden="true">Aus<br><em>Feuer.</em></span></h1>
-</div>
-<div class="side-index" aria-hidden="true">VH — EQ <span></span> FIG. 01–02</div>
-<footer class="deck">
-<div class="gesture"><span class="arrow" aria-hidden="true">↓</span><span class="wheel-hint">Scrollen zum Wandel</span><span class="touch-hint">Wischen zum Wandel</span><button class="arrival-skip" type="button">Einritt überspringen <span aria-hidden="true">→</span></button></div>
-<div class="transport">
-<button class="jump" id="to-steel" aria-label="Zur Stahlform">01</button>
-<label class="rail"><span class="rail-track"><i></i></span><input id="phase" type="range" min="0" max="100" step="1" value="0" aria-label="Verwandlung von Stahl zu Feuer" aria-valuetext="0 Prozent, Stahl"></label>
-<button class="jump" id="to-fire" aria-label="Zur Feuerform">02</button>
-</div>
-<button id="motion" type="button" aria-pressed="true" aria-label="Feuermähne und Atmung pausieren"><span class="motion-icon" aria-hidden="true"></span><span id="motion-text">Animation an</span></button>
-</footer>
-</div></section>
-<section id="studio" aria-labelledby="studio-title"><div class="studio-rule"><span>Von Hauden</span><span>Das Studio &nbsp;/&nbsp; 01</span></div><div class="studio-body"><h2 id="studio-title">Design, das man<br><em>spürt.</em></h2><div><p>Wir gestalten digitale Auftritte. Bei Equus wird aus einer Bewegung am Mausrad eine Verwandlung – von kaltem Metall zu offenem Feuer.</p><a href="#equus">Zurück zu Equus <span aria-hidden="true">↑</span></a></div></div></section>
-</main>
-</body></html>
+  <main class="hero" aria-labelledby="brand">
+    <div class="world" role="img" aria-label="Ein Pferd aus schwarzem Metall tritt auf ein Lavafeld. Es kommt zur Ruhe, atmet und senkt den Kopf. Seine Mähne und sein Schweif brennen im Wind.">
+      <div class="stage">
+        <video id="film" muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1" data-src="assets/ember-c3d7404e6323/equus.mp4" data-rest="assets/ember-c3d7404e6323/equus.webp" poster="assets/ember-c3d7404e6323/horizon.webp"></video>
+        <noscript><img class="rest" src="assets/ember-c3d7404e6323/equus.webp" alt=""></noscript>
+      </div>
+      <canvas id="sparks" aria-hidden="true"></canvas>
+      <div class="shade"></div>
+    </div>
+    <header>
+      <img class="crest" width="72" height="46" src="assets/ember-c3d7404e6323/vh.svg" alt="">
+      <button id="studio" class="label" aria-haspopup="dialog" aria-controls="about">Studio<span class="menu-icon" aria-hidden="true"></span></button>
+    </header>
+    <div class="identity">
+      <h1 id="brand"><span><i>Von</i></span> <span>Hauden</span></h1>
+      <p class="descriptor label" lang="en"><b aria-hidden="true"></b>Digital Design Studio</p>
+    </div>
+    <footer>
+      <button id="sound" class="label" data-src="assets/ember-c3d7404e6323/caldera.mp3" aria-pressed="false" aria-label="Klang einschalten">
+        <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span id="sound-label">Sound aus</span>
+      </button>
+      <div class="transport">
+        <button id="replay" aria-label="Einritt wiederholen" title="Einritt wiederholen">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.3 10a8 8 0 1 1 1.65 7.3M4.3 4.6V10h5.35" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="motion" aria-label="Animation pausieren" title="Animation pausieren"><span aria-hidden="true"></span></button>
+      </div>
+    </footer>
+    <dialog id="about" aria-labelledby="studio-head">
+      <form method="dialog"><button class="label" autofocus>Schließen<span class="menu-icon open" aria-hidden="true"></span></button></form>
+      <div class="about-body">
+        <p class="label">Von Hauden</p>
+        <h2 id="studio-head">Das <i>Studio</i></h2>
+        <p>Wir entwerfen Marken und Websites. Dabei denken wir Typografie, Bild und Bewegung von Anfang an zusammen.</p>
+        <ul><li>Visuelle Identität</li><li>Webdesign &amp; Entwicklung</li><li>Motion Design</li></ul>
+      </div>
+    </dialog>
+    <p id="notice" role="status"></p>
+  </main>
+</body>
+</html>
